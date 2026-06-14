@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Durvesh Karangutkar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --border: #e9ecef;
+      --accent: #6c47ff;
+      --accent-light: #ede9ff;
+      --text: #111827;
+      --muted: #6b7280;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Inter', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+
+   
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: var(--mono); font-weight: 500; color: var(--accent); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.875rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-hamburger span { display: block; width: 20px; height: 2px; background: var(--text); border-radius: 2px; }
+
+
+    #hero { min-height: 100vh; display: flex; align-items: center; padding: 7rem 2rem 4rem; max-width: 800px; margin: 0 auto; }
+    .hero-tag { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); background: var(--accent-light); padding: 0.3rem 0.75rem; border-radius: 20px; display: inline-block; margin-bottom: 1.5rem; }
+    .hero-name { font-size: clamp(2.2rem, 6vw, 4.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1rem; }
+    .hero-tagline { font-family: var(--mono); font-size: 1rem; color: var(--muted); margin-bottom: 2rem; min-height: 1.5rem; }
+    .cursor { display: inline-block; width: 2px; height: 0.95em; background: var(--accent); margin-left: 1px; vertical-align: middle; animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-bio { color: var(--muted); font-size: 1.05rem; max-width: 520px; margin-bottom: 2rem; line-height: 1.75; }
+    .hero-cta { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn { font-size: 0.875rem; font-weight: 500; padding: 0.65rem 1.5rem; border-radius: 8px; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; display: inline-block; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #5538e0; transform: translateY(-1px); }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+    .section { padding: 5rem 2rem; max-width: 800px; margin: 0 auto; }
+    .section-label { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .section-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2.5rem; }
+    hr { border: none; border-top: 1px solid var(--border); max-width: 800px; margin: 0 auto; }
+
+
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag { font-family: var(--mono); font-size: 0.8rem; padding: 0.35rem 0.85rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--text); transition: border-color 0.2s, color 0.2s; }
+    .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+
+    .filter-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+    .filter-btn { font-size: 0.8rem; padding: 0.3rem 0.85rem; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; transition: all 0.2s; }
+    .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .projects-list { display: flex; flex-direction: column; gap: 1rem; }
+    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; transition: border-color 0.2s, transform 0.2s; }
+    .project-card:hover { border-color: var(--accent); transform: translateX(4px); }
+    .project-card.hidden { display: none; }
+    .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.5rem; }
+    .project-title { font-weight: 600; font-size: 1rem; }
+    .project-cat { font-family: var(--mono); font-size: 0.7rem; color: var(--accent); background: var(--accent-light); padding: 0.2rem 0.6rem; border-radius: 4px; white-space: nowrap; }
+    .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tech-pill { font-family: var(--mono); font-size: 0.68rem; padding: 0.15rem 0.55rem; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--muted); }
+    #projects-empty { display: none; text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; font-family: var(--mono); }
+
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .contact-link { font-size: 0.9rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
+    .contact-link:hover { color: var(--accent); }
+    .contact-link svg { flex-shrink: 0; }
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
+    .form-group label { font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+    .form-group input, .form-group textarea { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 0.9rem; font-family: var(--sans); font-size: 0.9rem; color: var(--text); outline: none; transition: border-color 0.2s; resize: vertical; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+    .form-group textarea { min-height: 110px; }
+    #form-status { font-size: 0.82rem; padding: 0.65rem 0.9rem; border-radius: 6px; display: none; margin-bottom: 0.75rem; font-family: var(--mono); }
+    #form-status.success { display: block; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+    #form-status.error { display: block; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+    .msg-log { margin-top: 1.5rem; }
+    .msg-log-title { font-size: 0.78rem; font-weight: 500; color: var(--muted); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .msg-count { background: var(--accent); color: #fff; border-radius: 10px; padding: 0.05rem 0.45rem; font-size: 0.65rem; font-family: var(--mono); }
+    .msg-item { font-size: 0.78rem; font-family: var(--mono); color: var(--muted); padding: 0.5rem 0.75rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 0.4rem; display: flex; justify-content: space-between; }
+    .msg-item strong { color: var(--text); }
+    .msg-time { opacity: 0.6; font-size: 0.65rem; }
+    #no-msgs { font-size: 0.78rem; color: var(--muted); font-style: italic; font-family: var(--mono); }
+
+    .chat-fab { position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 500; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: 0 4px 16px rgba(108,71,255,0.35); transition: transform 0.2s; }
+    .chat-fab:hover { transform: scale(1.08); }
+    .chat-dot { position: absolute; top: -2px; right: -2px; width: 14px; height: 14px; background: #22c55e; border-radius: 50%; border: 2px solid #fff; display: none; }
+    .chat-win { position: fixed; bottom: 5.25rem; right: 1.75rem; z-index: 500; width: 340px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,0.12); display: flex; flex-direction: column; overflow: hidden; transition: opacity 0.2s, transform 0.2s; }
+    .chat-win.hidden { opacity: 0; pointer-events: none; transform: translateY(8px); }
+    .chat-head { background: var(--accent); padding: 0.9rem 1.1rem; display: flex; justify-content: space-between; align-items: center; }
+    .chat-head-left { display: flex; align-items: center; gap: 0.6rem; }
+    .chat-head h4 { color: #fff; font-size: 0.88rem; font-weight: 600; }
+    .chat-head p { color: rgba(255,255,255,0.7); font-size: 0.7rem; font-family: var(--mono); }
+    .chat-x { background: none; border: none; color: rgba(255,255,255,0.8); cursor: pointer; font-size: 1rem; line-height: 1; }
+    .chat-msgs { max-height: 300px; overflow-y: auto; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .chat-msg { max-width: 85%; padding: 0.55rem 0.8rem; border-radius: 8px; font-size: 0.85rem; line-height: 1.5; }
+    .chat-msg.bot { background: var(--surface); color: var(--text); align-self: flex-start; border-bottom-left-radius: 2px; }
+    .chat-msg.user { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }
+    .chat-msg.typing span { display: inline-flex; gap: 3px; align-items: center; }
+    .chat-msg.typing span i { width: 5px; height: 5px; background: var(--muted); border-radius: 50%; animation: db .8s infinite; }
+    .chat-msg.typing span i:nth-child(2) { animation-delay: .15s; }
+    .chat-msg.typing span i:nth-child(3) { animation-delay: .3s; }
+    @keyframes db { 0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)} }
+    .chat-foot { display: flex; gap: 0.5rem; padding: 0.7rem; border-top: 1px solid var(--border); }
+    .chat-input { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.55rem 0.75rem; font-size: 0.85rem; font-family: var(--sans); color: var(--text); outline: none; }
+    .chat-input:focus { border-color: var(--accent); }
+    .chat-send { background: var(--accent); border: none; border-radius: 6px; color: #fff; padding: 0.55rem 0.75rem; cursor: pointer; font-size: 0.9rem; transition: background 0.2s; }
+    .chat-send:hover { background: #5538e0; }
+    .chat-send:disabled { opacity: 0.5; cursor: not-allowed; }
+
+
+    footer { text-align: center; padding: 2rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+    @media (max-width: 640px) {
+      .nav-links { position: fixed; top: 0; right: -100%; width: 65%; height: 100vh; background: var(--bg); border-left: 1px solid var(--border); flex-direction: column; justify-content: center; align-items: center; gap: 2rem; transition: right 0.3s; z-index: 99; }
+      .nav-links.open { right: 0; }
+      .nav-hamburger { display: flex; z-index: 200; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .chat-win { width: calc(100vw - 2rem); right: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">durvesh.dev</div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+
+<section id="hero">
+  <div>
+    <span class="hero-tag">Available for projects</span>
+    <h1 class="hero-name">Durvesh Karangutkar</h1>
+    <p class="hero-tagline"><span id="typed"></span><span class="cursor"></span></p>
+    <p class="hero-bio">I build games, websites, and Python tools. I like the part where an idea becomes something you can actually click, play, or use.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">See my work</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<hr />
+
+
+<section class="section" id="about">
+  <p class="section-label">About</p>
+  <h2 class="section-title">Skills & Tools</h2>
+  <div class="skills-wrap" id="skills-wrap"></div>
+</section>
+
+<hr />
+
+
+<section class="section" id="projects">
+  <p class="section-label">Projects</p>
+  <h2 class="section-title">Things I've built</h2>
+  <div class="filter-row" id="filter-row"></div>
+  <div class="projects-list" id="projects-list"></div>
+  <p id="projects-empty">No projects in this category.</p>
+</section>
+
+<hr />
+
+<section class="section" id="contact">
+  <p class="section-label">Contact</p>
+  <h2 class="section-title">Let's talk</h2>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-links">
+        <a href="mailto:durveshkarangutkar@gmail.com" class="contact-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          durveshkarangutkar@gmail.com
+        </a>
+        <a href="https://github.com/DURVESSHHH" class="contact-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          github.com/DURVESSHHH
+        </a>
+        <a href="https://www.linkedin.com/in/durvesh-karangutkar-a11875259/" class="contact-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/durvesh
+        </a>
+      </div>
+      <div class="msg-log">
+        <p class="msg-log-title">Messages received <span class="msg-count" id="msg-count">0</span></p>
+        <div id="msg-list"><p id="no-msgs">None yet.</p></div>
+      </div>
+    </div>
+    <form id="contact-form" novalidate>
+      <div class="form-group">
+        <label for="cf-name">Name</label>
+        <input type="text" id="cf-name" placeholder="Your name" required />
+      </div>
+      <div class="form-group">
+        <label for="cf-email">Email</label>
+        <input type="email" id="cf-email" placeholder="you@email.com" required />
+      </div>
+      <div class="form-group">
+        <label for="cf-msg">Message</label>
+        <textarea id="cf-msg" placeholder="What's on your mind?" required></textarea>
+      </div>
+      <div id="form-status"></div>
+      <button type="submit" class="btn btn-primary">Send →</button>
+    </form>
+  </div>
+</section>
+
+<footer>Built by Durvesh Karangutkar · 2025</footer>
+
+
+<button class="chat-fab" id="chat-fab">💬<span class="chat-dot" id="chat-dot"></span></button>
+<div class="chat-win hidden" id="chat-win">
+  <div class="chat-head">
+    <div class="chat-head-left">
+      <div>
+        <h4>Ask me anything</h4>
+        <p>AI · knows about Durvesh</p>
+      </div>
+    </div>
+    <button class="chat-x" id="chat-x">✕</button>
+  </div>
+  <div class="chat-msgs" id="chat-msgs">
+    <div class="chat-msg bot">Hi! Ask me about Durvesh's projects, skills, or how to reach him. 👋</div>
+  </div>
+  <div class="chat-foot">
+    <input class="chat-input" id="chat-input" type="text" placeholder="Ask something…" maxlength="200" />
+    <button class="chat-send" id="chat-send">➤</button>
+  </div>
+</div>
+
+<script>
+
+const SKILLS = [
+  'Game Design','HTML','CSS','JavaScript','Python',
+  'Unity','Unreal Engine','Web Dev','UI / UX','Git','GitHub'
+];
+
+const PROJECTS = [
+  {
+    category: 'web',
+    title: 'This Portfolio',
+    desc: 'Dynamic single-page portfolio. Projects and skills load from a data store; contact form saves to localStorage.',
+    tech: ['HTML', 'CSS', 'JavaScript']
+  },
+  {
+    category: 'python',
+    title: 'Automation Toolkit',
+    desc: 'File organiser, web scraper, and a Discord bot for daily study reminders — all in Python.',
+    tech: ['Python', 'BeautifulSoup', 'discord.py']
+  },
+  {
+    category: 'web',
+    title: 'Weather Dashboard',
+    desc: 'Fetches live weather data from an API and displays animated forecasts.',
+    tech: ['JavaScript', 'Fetch API']
+  },
+  
+];
+
+const CAT_LABEL = { all: 'All', game: '🎮 Games', web: '🌐 Web', python: '🐍 Python' };
+
+
+document.getElementById('skills-wrap').innerHTML =
+  SKILLS.map(s => `<span class="skill-tag">${s}</span>`).join('');
+
+
+let activeFilter = 'all';
+
+function renderFilters() {
+  const row = document.getElementById('filter-row');
+  row.innerHTML = Object.entries(CAT_LABEL).map(([k, v]) =>
+    `<button class="filter-btn ${k===activeFilter?'active':''}" data-f="${k}">${v}</button>`
+  ).join('');
+  row.querySelectorAll('.filter-btn').forEach(b =>
+    b.addEventListener('click', () => { activeFilter = b.dataset.f; renderFilters(); filterProjects(); })
+  );
+}
+
+function renderProjects() {
+  document.getElementById('projects-list').innerHTML = PROJECTS.map((p, i) => `
+    <div class="project-card" data-cat="${p.category}">
+      <div class="project-top">
+        <span class="project-title">${p.title}</span>
+        <span class="project-cat">${CAT_LABEL[p.category]}</span>
+      </div>
+      <p class="project-desc">${p.desc}</p>
+      <div class="project-tech">${p.tech.map(t=>`<span class="tech-pill">${t}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+function filterProjects() {
+  let visible = 0;
+  document.querySelectorAll('.project-card').forEach(c => {
+    const show = activeFilter === 'all' || c.dataset.cat === activeFilter;
+    c.classList.toggle('hidden', !show);
+    if (show) visible++;
+  });
+  document.getElementById('projects-empty').style.display = visible ? 'none' : 'block';
+}
+
+renderFilters();
+renderProjects();
+filterProjects();
+
+const phrases = ['Game Designer.', 'Web Developer.', 'Python Enthusiast.', 'Builder of Things.'];
+let pi = 0, ci = 0, del = false;
+const tel = document.getElementById('typed');
+function type() {
+  const w = phrases[pi];
+  tel.textContent = del ? w.slice(0, --ci) : w.slice(0, ++ci);
+  if (!del && ci === w.length) { del = true; setTimeout(type, 1500); return; }
+  if (del && ci === 0) { del = false; pi = (pi + 1) % phrases.length; }
+  setTimeout(type, del ? 40 : 75);
+}
+type();
+
+
+document.getElementById('hamburger').addEventListener('click', () =>
+  document.getElementById('nav-links').classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(a =>
+  a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open')));
+
+
+function loadMsgs() {
+  const data = JSON.parse(localStorage.getItem('dk_msgs') || '[]');
+  document.getElementById('msg-count').textContent = data.length;
+  const list = document.getElementById('msg-list');
+  if (!data.length) { list.innerHTML = '<p id="no-msgs">None yet.</p>'; return; }
+  list.innerHTML = data.slice().reverse().map(m =>
+    `<div class="msg-item"><div><strong>${m.name}</strong> — ${m.email}</div><span class="msg-time">${m.time}</span></div>`
+  ).join('');
+}
+loadMsgs();
+
+document.getElementById('contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('cf-name').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  const msg = document.getElementById('cf-msg').value.trim();
+  const status = document.getElementById('form-status');
+  if (!name || !email || !msg) { status.textContent = 'Please fill all fields.'; status.className = 'error'; return; }
+  const btn = e.target.querySelector('button');
+  btn.textContent = 'Sending…'; btn.disabled = true;
+  setTimeout(() => {
+    const saved = JSON.parse(localStorage.getItem('dk_msgs') || '[]');
+    saved.push({ name, email, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+    localStorage.setItem('dk_msgs', JSON.stringify(saved));
+    status.textContent = `Thanks ${name}, message saved!`;
+    status.className = 'success';
+    e.target.reset(); btn.textContent = 'Send →'; btn.disabled = false;
+    loadMsgs();
+  }, 900);
+});
+
+
+const SYS = `You are the AI on Durvesh Karangutkar's portfolio.
+Durvesh is from Virar, Maharashtra, India. He loves game design, web dev, and Python.
+Projects: Pixel Dungeon Crawler (Unity/C#), Portfolio site (HTML/CSS/JS), Automation Toolkit (Python), Endless Runner (Godot), Weather Dashboard (JS), Grade Calculator (Python).
+Skills: Game Design, HTML, CSS, JavaScript, Python, Unity, Godot, UI/UX, Git.
+Contact: durveshkarangutkar@gmail.com | github.com/DURVESSHHH
+Be friendly, concise — 1-3 sentences. Emojis welcome.`;
+
+const history = [];
+let chatOpen = false;
+const fab = document.getElementById('chat-fab');
+const win = document.getElementById('chat-win');
+const dot = document.getElementById('chat-dot');
+const msgs = document.getElementById('chat-msgs');
+const inp = document.getElementById('chat-input');
+const snd = document.getElementById('chat-send');
+
+setTimeout(() => { dot.style.display = 'block'; }, 1500);
+
+fab.addEventListener('click', () => {
+  chatOpen = !chatOpen;
+  win.classList.toggle('hidden', !chatOpen);
+  dot.style.display = 'none';
+  if (chatOpen) inp.focus();
+});
+document.getElementById('chat-x').addEventListener('click', () => {
+  chatOpen = false; win.classList.add('hidden');
+});
+
+function addMsg(text, role) {
+  const d = document.createElement('div');
+  d.className = `chat-msg ${role}`;
+  d.textContent = text;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+function addTyping() {
+  const d = document.createElement('div');
+  d.className = 'chat-msg bot typing';
+  d.innerHTML = '<span><i></i><i></i><i></i></span>';
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+  return d;
+}
+
+async function send() {
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = ''; snd.disabled = true;
+  addMsg(text, 'user');
+  history.push({ role: 'user', content: text });
+  const t = addTyping();
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 1000, system: SYS, messages: history })
+    });
+    const data = await res.json();
+    t.remove();
+    const reply = data.content?.[0]?.text || "Hmm, couldn't get a response. Try again!";
+    addMsg(reply, 'bot');
+    history.push({ role: 'assistant', content: reply });
+  } catch {
+    t.remove();
+    addMsg('Something went wrong. Try again!', 'bot');
+  }
+  snd.disabled = false; inp.focus();
+}
+
+snd.addEventListener('click', send);
+inp.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+</script>
+</body>
+</html>
